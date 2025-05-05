@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+    <div class="register-container">
+        <h1 class="register-title">REGISTER</h1>
+        <form method="POST">
+            {% csrf_token %}
+            FIRST NAME: <input type="text" name="fname" placeholder="Enter your first name"><br><br>
+            LAST NAME: <input type="text" name="lname" placeholder="Enter your last name"><br><br>
+            MIDDLE NAME: <input type="text" name="mname" placeholder="Enter your middle name"><br><br>
+            DATE OF BIRTH: <input type="date" name="dob" placeholder="Enter your date of birth"><br><br>
+            CONTACT NUMBER: <input type="text" name="contact" placeholder="Enter your contact number"><br><br>
+            ADDRESS: <input type="text" name="address" placeholder="Enter your address"><br><br>
+            EMAIL: <input type="email" name="email" placeholder="Enter your email"><br><br>
+
+            GENDER: 
+            <select name="gender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select><br><br>
+            
+            <input type="submit" value="Register">
+        </form>
+        <br>
+        <p>Already have an account? <a href="{% url 'main:login' %}">Login here</a></p>
+    </div>
+
+    
+</body>
+</html>
