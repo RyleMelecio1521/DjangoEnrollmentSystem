@@ -119,4 +119,10 @@ body {
     text-decoration: underline;
 }
 
-/* this is for the register_sucess css */
+.step2-container {
+    background-color: #f0f0f0;
+    padding: 20px;
+    width: 300px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}

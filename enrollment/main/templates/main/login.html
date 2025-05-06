@@ -15,14 +15,6 @@
             <h1 class="login-title">LOGIN</h1>
             STUDENT ID:  <input type="text" name="stud_id" placeholder="ENTER YOUR STUDENT ID"><br><br>
             DATE OF BIRTH: <input type="date" name="dob" placeholder="Enter your date of birth"><br><br>
-
-            {% if messages %}
-                <ul class="messages">
-                    {% for message in messages %}
-                    <li class="{{ message.tags }}">{{ message }}</li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
             
             <input type="submit" value="Submit">
 

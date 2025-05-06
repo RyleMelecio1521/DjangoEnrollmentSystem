@@ -2,8 +2,7 @@ from django.shortcuts import render
 from django.db import models
 from django.contrib import messages
 from supabase import create_client, Client
-import os
-
+from django.http import JsonResponse
 
 url = "https://sutmhhvjnbshaabbqswa.supabase.co"
 key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN1dG1oaHZqbmJzaGFhYmJxc3dhIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc0NjM2OTE1NiwiZXhwIjoyMDYxOTQ1MTU2fQ.CbgpHAJnDMIWicrA8axX6g9eEw-P591BP3bsiEBl_VQ"  # Replace with your Supabase Service Role API key
@@ -79,13 +78,32 @@ def register(request):
             photo=photo_url
         )
 
-        return render(request, 'main/register_success.html', {
+        return render(request, 'main/step2.html', {
             'student': student,
             'student_id': student.stud_id
         })
 
     return render(request, 'main/register.html')
 
+def get_courses(request):
+    college_name = request.GET.get('college')
+
+    if not college_name:
+        return JsonResponse({'error': 'Missing college parameter'}, status=400)
+
+    colleges = College.objects.filter(college_name=college_name)
+
+    course_list = [
+        {
+            'course_id': college.course.course_id,
+            'course_name': college.course.course_name
+        }
+        for college in colleges
+    ]
+
+    return JsonResponse({'courses': course_list})
+
+    
 class Student(models.Model):
     GENDER_CHOICES = [
         ('male', 'Male'),
@@ -107,3 +125,20 @@ class Student(models.Model):
 
     class Meta:
         db_table = 'student'
+
+class College(models.Model):
+    college_id = models.AutoField(primary_key=True)
+    college_name = models.CharField(max_length=255)
+    course = models.ForeignKey('Course', on_delete=models.CASCADE)
+
+    class Meta:
+        db_table = 'college'
+
+class Course(models.Model):
+    course_id = models.AutoField(primary_key=True)
+    course_name = models.CharField(max_length=255)
+
+    class Meta:
+        db_table = 'course'
+    
+

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Details</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #aedff3;
+        }
+        .step2-container {
+            background-color: #ffffff;
+            padding: 30px;
+            width: 50%; /* Responsive width */
+            max-width: 1000px;
+            max-height: 80vh; /* Limit height to 80% of viewport */
+            overflow-y: auto; /* Enable vertical scrolling */
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        .choose-title {
+            font-size: 35px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+        .step2-container input[type="submit"],
+        .step2-container select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        .step2-container select:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 8px rgba(0, 128, 0, 0.5);
+        }
+        .step2-container input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .step2-container input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="step2-container">
+        <h1 class="choose-title">CHOOSE</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <!-- Category -->
+            CATEGORY:
+            <select name="student_type">
+                <option value="NONE">NONE</option>
+                <option value="freshman">SENIOR HIGH GRADUATE</option>
+                <option value="shifter">SHIFTER</option>
+                <option value="transferee">TRANSFEREE</option>
+            </select><br><br>
+
+            <!-- College -->
+            COLLEGES:
+            <select id="college" name="college" onchange="updateCourses()">
+                <option value="">Select a college</option>
+                <option value="College of Arts and Sciences">COLLEGE OF ARTS AND SCIENCES</option>
+                <option value="College of Education">COLLEGE OF EDUCATION</option>
+                <option value="College of Engineering">COLLEGE OF ENGINEERING</option>
+                <option value="College of Technology">COLLEGE OF TECHNOLOGY</option>
+                <option value="College of Computer and Information Communication Technology">COLLEGE OF COMPUTER, INFORMATION AND COMMUNICATION</option>
+            </select><br><br>
+
+            <!-- Courses (Dynamic) -->
+            COURSES:
+            <select id="courses" name="courses">
+                <option value="">Select a College first</option>
+            </select><br><br>
+
+            <input type="submit" value="Next">
+        </form>
+    </div>
+
+    <script>
+        function updateCourses() {
+            const college = document.getElementById('college').value;
+            const coursesDropdown = document.getElementById('courses');
+
+            coursesDropdown.innerHTML = '<option value="">Loading...</option>';
+
+            fetch(`/get_courses/?college=${encodeURIComponent(college)}`)
+                .then(response => response.json())
+                .then(data => {
+                    coursesDropdown.innerHTML = '';
+
+                    if (data.courses && data.courses.length > 0) {
+                        data.courses.forEach(course => {
+                            const option = document.createElement('option');
+                            option.value = course.course_id;
+                            option.textContent = course.course_name;
+                            coursesDropdown.appendChild(option);
+                        });
+                    } else {
+                        const option = document.createElement('option');
+                        option.value = '';
+                        option.textContent = 'No courses available';
+                        coursesDropdown.appendChild(option);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching courses:', error);
+                    coursesDropdown.innerHTML = '<option value="">Failed to load courses</option>';
+                });
+        }
+    </script>
+</body>
+</html>
