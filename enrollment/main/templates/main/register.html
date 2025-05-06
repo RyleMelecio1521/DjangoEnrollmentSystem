@@ -10,7 +10,7 @@
 <body>
     <div class="register-container">
         <h1 class="register-title">REGISTER</h1>
-        <form method="POST">
+        <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
             FIRST NAME: <input type="text" name="fname" placeholder="Enter your first name"><br><br>
             LAST NAME: <input type="text" name="lname" placeholder="Enter your last name"><br><br>
@@ -26,7 +26,11 @@
                 <option value="female">Female</option>
             </select><br><br>
             
+            PHOTO: <input type="file" name="photo"><br><br>
+
             <input type="submit" value="Register">
+
+
         </form>
         <br>
         <p>Already have an account? <a href="{% url 'main:login' %}">Login here</a></p>

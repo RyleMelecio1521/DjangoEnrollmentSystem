@@ -1,6 +1,35 @@
 from django.shortcuts import render
 from django.db import models
 from django.contrib import messages
+from supabase import create_client, Client
+import os
+
+
+url = "https://sutmhhvjnbshaabbqswa.supabase.co"
+key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN1dG1oaHZqbmJzaGFhYmJxc3dhIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc0NjM2OTE1NiwiZXhwIjoyMDYxOTQ1MTU2fQ.CbgpHAJnDMIWicrA8axX6g9eEw-P591BP3bsiEBl_VQ"  # Replace with your Supabase Service Role API key
+supabase = create_client(url, key)
+
+def upload_to_supabase(file, filename):
+    try:
+        print("Starting upload...")
+        file_data = file.read()
+
+        bucket_name = "student-photos"
+        file_path = f"students/{filename}"
+
+        response = supabase.storage.from_(bucket_name).upload(file_path, file_data, {"content-type": file.content_type})
+
+        if isinstance(response, dict) and response.get("error"):
+            print("Upload error:", response["error"])
+            return None
+
+        file_url = f"https://sutmhhvjnbshaabbqswa.supabase.co/storage/v1/object/public/{bucket_name}/{file_path}"
+        return file_url
+
+    except Exception as e:
+        print(f"Upload failed: {e}")
+        return None
+
 
 def login(request):
     if request.method == 'POST':
@@ -16,6 +45,7 @@ def login(request):
 
 def register(request):
     if request.method == 'POST':
+        
         first_name = request.POST.get('fname', '').lower()
         last_name = request.POST.get('lname', '').lower()
         middle_name = request.POST.get('mname', '').lower()
@@ -24,8 +54,20 @@ def register(request):
         address = request.POST.get('address')
         email = request.POST.get('email')
         gender = request.POST.get('gender', '').lower()
+        
+        photo = request.FILES.get('photo')
+        photo_url = None
 
-        student = Student.objects.create( 
+        if not photo:
+            messages.error(request, "No photo uploaded")
+        else:
+            photo_url = upload_to_supabase(photo, photo.name)
+            if not photo_url:
+                messages.error(request, "Photo upload failed")
+            else:
+                print(f"Photo uploaded successfully: {photo_url}")
+
+        student = Student.objects.create(
             first_name=first_name,
             last_name=last_name,
             middle_name=middle_name,
@@ -33,16 +75,16 @@ def register(request):
             contact=contact,
             address=address,
             email=email,
-            gender=gender
+            gender=gender,
+            photo=photo_url
         )
 
         return render(request, 'main/register_success.html', {
             'student': student,
             'student_id': student.stud_id
         })
-    
 
-    return render(request, 'main/register.html', )
+    return render(request, 'main/register.html')
 
 class Student(models.Model):
     GENDER_CHOICES = [
@@ -59,6 +101,7 @@ class Student(models.Model):
     address = models.TextField(db_column='stud_address')
     email = models.EmailField(blank=True, null=True, db_column='stud_email')
     gender = models.CharField(max_length=20, choices=GENDER_CHOICES, db_column='stud_gender')
+    photo = models.TextField(blank=True, null=True, db_column='stud_photo')
 
     created_at = models.DateTimeField(auto_now_add=True)
 

@@ -14,6 +14,12 @@
     </ul>
     {% endif %}
 
+    {% if student.photo %}
+        <img src="{{ student.photo }}" alt="Student Photo" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;">
+    {% else %}
+        <p>No photo uploaded.</p>
+    {% endif %}
+
     <h1>Welcome, {{ student.first_name|capfirst }} {{ student.last_name|capfirst }}</h1>
     <p>Your Student ID: {{ student.stud_id }}</p>
 </body>

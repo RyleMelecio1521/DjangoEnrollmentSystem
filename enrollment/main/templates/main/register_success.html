@@ -6,12 +6,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registered Successfully</title>
     <link rel="stylesheet" href="{% static 'main/style.css' %}">
+
+    <style>
+        .register-success-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .small-container {
+            width: 100%;
+            max-width: 400px; 
+            margin: 0 auto; /* Centers the container */
+            padding: 20px; /* Add space inside the container */
+            border: 1px solid #ccc; /* Border color */
+            border-radius: 8px; /* Rounded corners */
+            background-color: #f9f9f9; /* Light background color */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Light shadow */
+            text-align: center; /* Centers the text */
+        }
+
+        .small-container img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #007BFF;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
 </head>
 <body>
-    <div class="container mt-5">
-        <div class="small-container mx-auto p-4 border rounded shadow">
+    <div class="register-success-container">
+        <div class="small-container">
             <h2>Registered Successfully</h2>
-            <p>Student ID: {{ student_id }}</p>
+            {% if student.photo %}
+                <img src="{{ student.photo }}" alt="Student Photo">
+            {% else %}
+                <p>No photo uploaded.</p>
+            {% endif %}
+            <p><strong>Student ID:</strong> {{ student_id }}</p>
             <p><strong>Full Name:</strong> {{ student.first_name|capfirst }} {{ student.middle_name|capfirst }} {{ student.last_name|capfirst }}</p>
             <p><strong>Date of Birth:</strong> {{ student.dob }}</p>
             <p><strong>Email:</strong> {{ student.email }}</p>
