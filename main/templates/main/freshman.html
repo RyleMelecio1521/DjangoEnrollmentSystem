@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #aedff3;
+        }
+        .freshman-container {
+            background-color: #ffffff;
+            padding: 30px;
+            width: 50%; /* Responsive width */
+            max-width: 1000px;
+            max-height: 80vh; /* Limit height to 80% of viewport */
+            overflow-y: auto; /* Enable vertical scrolling */
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        .freshman-title {
+            font-size: 35px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+        .freshman-container input[type="submit"],
+        .freshman-container input[type="text"],
+        .freshman-container input[type="file"],
+        .freshman-container select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        .freshman-container select:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 8px rgba(0, 128, 0, 0.5);
+        }
+        .freshman-container input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .freshman-container input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class = freshman-container>
+        <h1 class = freshman-title>FRESHMAN</h1>
+        <form method="POST" action="{% url 'main:freshman' %}">
+            {% csrf_token %}
+            SENIOR HIGH SCHOOL:
+            <input type="text" name="senior_high_school" placeholder="Enter your senior high school"><br><br>
+
+            STRAND:
+            <select name="strand">
+                <option value="STEM">STEM</option>
+                <option value="ABM">ABM</option>
+                <option value="GAS">GAS</option>
+                <option value="HUMSS">HUMSS</option>
+                <option value="TVL">TVL</option>
+            </select><br><br>
+
+            YEAR GRADUATED:
+            <input type="text" name="year_graduated" placeholder="Enter your year graduated"><br><br>
+
+            GWA:
+            <input type="text" name="gwa" placeholder="Enter your GWA"><br><br>
+
+            REPORT CARD:
+            <input type="file" name="report_card"><br><br>
+
+            GOOD MORAL CERTIFICATE:
+            <input type="file" name="good_moral_certificate"><br><br>
+
+            <input type="submit" value="SUBMIT">
+        </form>
+    </div>
+</body>
+</html>

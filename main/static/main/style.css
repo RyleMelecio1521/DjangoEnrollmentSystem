@@ -1,0 +1,130 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #aedff3;
+}
+
+/* this is for the login css */
+.login-container {
+    background-color: #f0f0f0;
+    padding: 20px;
+    width: 300px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.login-container input[type="text"],
+.login-container input[type="date"],
+.login-container input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 6px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.login-container input[type="text"]:focus,
+.login-container input[type="date"]:focus,
+.login-container input[type="submit"]:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 8px rgba(0, 128, 0, 0.5);
+}
+
+.login-container p {
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.login-container a {
+    text-decoration: none;
+    color: #4CAF50;
+}
+
+.login-container a:hover {
+    text-decoration: underline;
+}
+
+/* this is for the register css */
+.register-container {
+    background-color: #ffffff;
+    padding: 30px;
+    width: 90%; /* Responsive width */
+    max-width: 1000px;
+    max-height: 80vh; /* Limit height to 80% of viewport */
+    overflow-y: auto; /* Enable vertical scrolling */
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.register-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+    text-align: center;
+}
+
+.register-container input[type="text"],
+.register-container input[type="email"],
+.register-container input[type="date"],
+.register-container input[type="submit"],
+.register-container select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.register-container input[type="text"]:focus,
+.register-container input[type="email"]:focus,
+.register-container input[type="date"]:focus,
+.register-container select:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 8px rgba(0, 128, 0, 0.5);
+}
+
+.register-container input[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.register-container input[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+.register-container p {
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.register-container a {
+    text-decoration: none;
+    color: #4CAF50;
+}
+
+.register-container a:hover {
+    text-decoration: underline;
+}
+
+/* this is for the register_sucess css */
+.small-container {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}

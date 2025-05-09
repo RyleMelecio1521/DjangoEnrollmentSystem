@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+    <div class="login-container">
+
+        <form method="POST">
+            {% csrf_token %}
+            <h1 class="login-title">LOGIN</h1>
+            STUDENT ID:  <input type="text" name="stud_id" placeholder="ENTER YOUR STUDENT ID"><br><br>
+            DATE OF BIRTH: <input type="date" name="dob" placeholder="Enter your date of birth"><br><br>
+
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            
+            <input type="submit" value="Submit">
+
+            <p>Don't have an account? <a href="{% url 'main:register' %}">SIGN UP</a></p>
+        </form>
+    </div>
+
+    
+
+</body>
+</html>
